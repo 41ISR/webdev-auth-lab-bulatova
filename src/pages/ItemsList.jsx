@@ -49,7 +49,8 @@ const ItemsList = () => {
             </div>
 
             <div className="items-grid">
-                    <ItemCard/>
+                    <ItemCard
+                    />
             </div>
         </div>
     )

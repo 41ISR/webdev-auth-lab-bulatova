@@ -15,7 +15,11 @@ const NavBar = () => {
                         <li>
                             <Link to={'/'}>Домой</Link>
                         </li>
-                        {session ? (
+                        {!session ? (
+                                <li>
+                                    <Link to={'/login'}>Войти</Link>
+                                </li>
+                        ) : (
                             <>
                                 <li>
                                     <Link to={'/create-item'}>Создать товар</Link>
@@ -23,9 +27,6 @@ const NavBar = () => {
                                 <li>
                                     <Link to={'/logout'}>Выйти</Link>
                                 </li>
-                            </>
-                        ) : (
-                            <>
                                 <li>
                                     <Link to={'/login'}>Войти</Link>
                                 </li>
