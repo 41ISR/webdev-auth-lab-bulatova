@@ -25,7 +25,7 @@ const Register = () => {
             password: e.target.password.value,
         }
 
-        if (e.target.email.value) user.email = e.target.email.value
+        if (e.target.email.value) { user.email = e.target.email.value}
 
         try {
             const res = await api.registerUser(user)

@@ -17,7 +17,7 @@ const ItemsList = () => {
                 const data = await api.getStats()
                 setStats(data);
             } catch (err) {
-                console.error("Ошибка при загрузке статистики:", err)
+                console.error(err)
             }
         }
 
@@ -49,8 +49,11 @@ const ItemsList = () => {
             </div>
 
             <div className="items-grid">
-                    <ItemCard
+
+                    <ItemCard 
+
                     />
+
             </div>
         </div>
     )

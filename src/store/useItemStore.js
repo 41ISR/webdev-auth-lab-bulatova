@@ -7,8 +7,8 @@ export const useItemStore = create((set) => ({
         try {
             const res = await api.getItems()
             set({items: res.data})
-        } catch (error) {
-            console.error(error)
+        } catch (err) {
+            console.error(err)
         }
         
     }

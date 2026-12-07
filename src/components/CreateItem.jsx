@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useItemStore } from '../store/useItemStore'
 import { getErrorMessage } from '../utils/getErrorMessage'
 import { api } from '../api/api'
+import Button from './Button'
 
 const CreateItem = () => {
     const [error, setError] = useState("")
@@ -119,9 +120,9 @@ const CreateItem = () => {
                         <Link to="/" className="btn-cancel">
                             Отмена
                         </Link>
-                        <button type="submit" className="btn-submit">
+                        <Button type="submit" className="btn-submit">
                             Создать товар
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </div>
