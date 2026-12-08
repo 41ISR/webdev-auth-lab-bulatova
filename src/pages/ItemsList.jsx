@@ -49,11 +49,9 @@ const ItemsList = () => {
             </div>
 
             <div className="items-grid">
-
-                    <ItemCard 
-
-                    />
-
+                {items?.map((item) => 
+                    <ItemCard key={item.id} {...item} />
+                )}
             </div>
         </div>
     )
