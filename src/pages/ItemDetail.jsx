@@ -1,12 +1,15 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Input from '../components/Input'
 import Button from '../components/Button'
 import { useEffect, useState } from 'react'
 import { getErrorMessage } from '../utils/getErrorMessage'
 import { api } from '../api/api'
+import { useUserStore } from '../store/useUserStore'
 
 const ItemDetail = () => {
     const { id } = useParams()
+    const session = useUserStore((state) => state.session)
+    const navigate = useNavigate()
     const [item, setItem] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -44,6 +47,15 @@ const ItemDetail = () => {
             await loadBids()
         } catch (err) {
             setError(getErrorMessage(err))
+        }
+    }
+
+    const handleDelete = async () => {
+        try {
+            await api.deleteItems(id)
+            navigate("/")
+        } catch (err) {
+        setError(getErrorMessage(err))
         }
     }
 
@@ -93,6 +105,7 @@ const ItemDetail = () => {
                             </div>
 
                             {error && <div className="alert alert-error active">{error}</div>}
+                            {session?.user?.id !== item.userId ? (
                             <form className="bid-form" onSubmit={handleBid}>
                                 <Input
                                     type="number"
@@ -106,6 +119,17 @@ const ItemDetail = () => {
                                     Сделать ставку
                                 </Button>
                             </form>
+                            ) : (
+                            <div>
+                                <Button
+                                    type="button"
+                                    onClick={handleDelete}
+                                    className="btn-submit"
+                                >
+                                    Удалить товар
+                                </Button>
+                            </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -116,62 +140,20 @@ const ItemDetail = () => {
                         <span className="bids-count">{bids.length}</span>
                     </div>
 
-                    <div className="bids-list">
-                        <div className="bid-item highest-bid-item">
+                    <div className="bids-list"> {bids.map((bid, index) => (
+                        <div key={bid.id || index} className={`bid-item ${index === 0 ? 'highest-bid-item' : ''}`}>
                             <div className="bid-user">
-                                <div className="bid-avatar">BB</div>
+                                <div className="bid-avatar">{bid.username.slice(0, 2).toUpperCase()}</div>
                                 <div className="bid-details">
-                                    <span className="bid-username">buyer_best</span>
-                                    <span className="bid-time">2 часа назад</span>
+                                    <span className="bid-username">{bid.username}</span>
+                                    <span className="bid-time">{new Date(bid.createdAt).toLocaleString("ru-RU")}</span>
                                 </div>
-                                <span className="highest-badge">🏆 Лидирует</span>
+                                {index === 0 &&
+                                <span className="highest-badge">🏆 Лидирует</span>}
                             </div>
-                            <div className="bid-amount">70 000 ₽</div>
+                            <div className="bid-amount">{bid.amount} ₽</div>
                         </div>
-
-                        <div className="bid-item">
-                            <div className="bid-user">
-                                <div className="bid-avatar">JD</div>
-                                <div className="bid-details">
-                                    <span className="bid-username">john_doe</span>
-                                    <span className="bid-time">5 часов назад</span>
-                                </div>
-                            </div>
-                            <div className="bid-amount">68 000 ₽</div>
-                        </div>
-
-                        <div className="bid-item">
-                            <div className="bid-user">
-                                <div className="bid-avatar">AL</div>
-                                <div className="bid-details">
-                                    <span className="bid-username">alice_tech</span>
-                                    <span className="bid-time">1 день назад</span>
-                                </div>
-                            </div>
-                            <div className="bid-amount">67 000 ₽</div>
-                        </div>
-
-                        <div className="bid-item">
-                            <div className="bid-user">
-                                <div className="bid-avatar">MK</div>
-                                <div className="bid-details">
-                                    <span className="bid-username">mike_k</span>
-                                    <span className="bid-time">1 день назад</span>
-                                </div>
-                            </div>
-                            <div className="bid-amount">66 000 ₽</div>
-                        </div>
-
-                        <div className="bid-item">
-                            <div className="bid-user">
-                                <div className="bid-avatar">ST</div>
-                                <div className="bid-details">
-                                    <span className="bid-username">sarah_tech</span>
-                                    <span className="bid-time">2 дня назад</span>
-                                </div>
-                            </div>
-                            <div className="bid-amount">65 500 ₽</div>
-                        </div>
+                    ))}
                     </div>
                 </div>
             </div>
